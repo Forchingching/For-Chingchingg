@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Gift for You</title>
+<meta name="claude:search" content="A purple and pink click-through digital gift with a puppy theme. It has a gift box, photo memories, a song and a letter that the creator can edit.">
+<style>
+:root{--bg:#f6e8ff;--check:#d9a8f055;--card:#fff;--ink:#5b2a78;--pink:#e0558f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#241433;--check:#b36bd633;--card:#35204a;--ink:#f6dcff;--pink:#f072a8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#241433;--check:#b36bd633;--card:#35204a;--ink:#f6dcff;--pink:#f072a8}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;color:var(--ink);background:var(--bg) linear-gradient(90deg,var(--check) 50%,#0000 0) 0 0/56px 56px;text-align:center}
+main{background:var(--card);width:min(88vw,460px);margin:24px 0 70px;padding:24px;border-radius:24px;box-sizing:border-box;overflow-wrap:anywhere}
+section{display:none}section.on{display:block}
+button{font:inherit;background:var(--pink);color:#fff;border:0;border-radius:99px;padding:11px 22px;margin:6px;cursor:pointer}
+.big{font-size:84px;background:none;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{margin:0;border-radius:18px;padding:22px 6px}
+img,video{max-width:100%;border-radius:12px}
+.pol{background:#fff;color:#5b2a78;padding:8px;margin:12px 0;box-shadow:0 4px 14px #0003}
+#letter{white-space:pre-wrap;text-align:left}
+a{color:var(--pink)}
+#editBtn{position:fixed;right:12px;bottom:env(safe-area-inset-bottom,0px);display:none}
+label{display:block;text-align:left;margin-top:10px;font-size:14px}
+input,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--pink);background:var(--card);color:var(--ink)}
+body{background-image:linear-gradient(90deg,#c77be066 50%,#0000 0),linear-gradient(#f07ab866 50%,#0000 0);background-size:56px 56px}
+main{width:min(94vw,560px);padding:18px}
+#home{background:radial-gradient(#e0558f33 3px,#0000 4px) 0 0/44px 44px}
+.big{display:inline-block}#cover{max-height:170px}
+.grid{max-width:260px;margin:auto}.grid button{background:#fff;border:3px solid var(--pink);border-radius:6px;font-size:54px;padding:18px 0}
+#pics{display:flex;justify-content:center;gap:8px}.pol{flex:1;min-width:0;margin:0 0 12px;padding:6px 6px 18px;background:var(--pink);position:relative;top:30px;margin-bottom:42px}
+.pol:before{content:"";position:absolute;left:50%;bottom:100%;height:30px;border-left:2px solid var(--ink)}.pol:nth-child(2){top:44px}.pol img{aspect-ratio:3/4;width:100%;object-fit:cover}
+.deck{display:flex;align-items:center;gap:12px}.deck>div:first-child{flex:1;min-width:0}
+.disc{width:38%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px var(--pink);animation:s 6s linear infinite paused;cursor:pointer}.disc.playing{animation-play-state:running}@keyframes s{to{rotate:360deg}}
+.wish{display:flex;gap:8px;align-items:center;text-align:left;margin:8px 0}.wish span{flex:1;border:2px solid var(--pink);border-radius:12px;padding:8px}
+#note{border-top:40px solid var(--pink);border-radius:6px;padding:12px;box-shadow:0 0 0 2px var(--pink)}
+.gift{width:220px}.grid button{aspect-ratio:1;padding:8px}.grid img{width:100%;height:100%;object-fit:contain}#cover{max-height:260px}
+section.on{animation:in .6s ease}@keyframes in{from{opacity:0;transform:translateY(30px) scale(.92)}}
+button{transition:transform .2s}button:hover{transform:translateY(-3px)}button:active{transform:scale(.9)}
+.gift{animation:wiggle 1.6s ease-in-out infinite}@keyframes wiggle{0%,55%,100%{rotate:0deg}65%{rotate:-9deg}75%{rotate:9deg}85%{rotate:-5deg}}
+.pol{transform-origin:50% -30px;animation:sway 2.5s ease-in-out infinite alternate}@keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
+#cover{animation:float 2.5s ease-in-out infinite alternate}@keyframes float{from{translate:0 0;rotate:-2deg}to{translate:0 -12px;rotate:2deg}}
+#start h1,#home h1{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{scale:1.05}}
+.gift{animation:bounce 1.8s ease-in-out infinite}@keyframes bounce{0%,40%,100%{translate:0 0;rotate:0deg}20%{translate:0 -22px}55%{rotate:-9deg}70%{rotate:9deg}85%{rotate:-4deg}}
+</style></head><body>
+<main>
+<section class="on" id="start"><img id="cover" alt="" src="opening-picture.png"><h1 data-t="q1">Happy New Year, bebi!</h1><p data-t="q2">I have a surprise for you, would u like to see?</p><button data-go="home">Yes, of course</button><button data-go="home">No, sorry</button></section>
+<section id="home"><h1 data-t="q3">But I brought you a gift!</h1><button data-go="box">Okay, show me!</button></section>
+<section id="box"><button class="big" data-go="menu" aria-label="Open gift"><img class="gift" alt="" src="icon-gift.png"></button><p>Tap the gift to open it 🐾</p></section>
+<section id="menu"><h2>Pick a surprise</h2><div class="grid"><button data-go="photos" aria-label="Memories"><img alt="" src="new-photos.png"></button><button data-go="music" aria-label="Our song"><img alt="" src="new-music.png"></button><button data-go="wishes" aria-label="Wishes"><img alt="" src="new-wish.png"></button><button data-go="note" aria-label="Letter"><img alt="" src="new-letter.png"></button></div><p>Tap each one</p></section>
+<section id="photos"><div id="pics"><div class="pol"><img src="photo1.jpg" alt="A memory"></div><div class="pol"><img src="photo2.jpg" alt="A memory"></div><div class="pol"><img src="photo3.jpg" alt="A memory"></div></div><h2>Our Memories</h2><button data-go="menu">Back</button></section>
+<section id="music"><div class="deck"><div><h2 data-t="song">I Won't Give Up</h2><p>⏮ ⏯ ⏭</p><p data-t="why">I dedicate this song, “I Won’t Give Up,”to you bebi because it reminds me of how much you mean to me and how much I value what we have. I want you to know that no matter how difficult things get, I wouldn’t easily give up on us just like before. I know we won’t always have perfect days, and there may be times when things get hard, but I’m willing to understand, be patient, and keep choosing you. I don’t expect everything to be perfect, I just want us to keep trying together. You’re someone worth fighting for, and as long as there’s still a chance for us, I won’t give up on what we have.</p></div><img class="disc" alt="Song cover" src="love-disc.png"></div><video id="player" src="song.mp3" controls playsinline style="width:100%;height:60px"></video><p><a href="https://open.spotify.com/track/5ivF4eQBqJiVL5IAE9jRyl?si=GPT-VPb0RFmA31Y9OeaP-w&amp;utm_source=copy-link&amp;sci=spotify%3Acard-config%3A6hNZtm09VPLoi8kwn2aR1i" target="_blank" rel="noopener">▶ Open the song</a></p><button data-go="menu">Back</button></section>
+<section id="wishes"><h2>🎀 Our Wishes</h2><div id="list"><div class="wish">⭐<span>1. I wish that we never give up on each other, no matter how hard life gets.</span></div><div class="wish">⭐<span>2. I wish we could travel the world and visit every cathedral together, praying and making memories.</span></div><div class="wish">⭐<span>3. I wish we achieve our dreams and celebrate every success together.</span></div><div class="wish">⭐<span>4. Lastly I wish the both of us will go pro in pickleball HAHAHAHA</span></div></div><button data-go="menu">Back</button></section>
+<section id="note"><h2 data-t="title">Happy New Year, Bebii! ❤️</h2><p id="letter" data-t="letter">I’m so happy and grateful that we get to celebrate both Christmas and New Year together this time. Having you by my side makes these holidays even more special, and I honestly couldn’t ask for a better way to end the year and welcome a new one.
+
+I’m truly thankful to God for giving us another chance to find our way back to each other. I know things weren't always easy between us, and we've both made mistakes along the way especially me. But despite everything we've been through, here we are, given another opportunity to love each other, grow together, and make things right.
+
+As we welcome this new year, I hope we both carry the lessons from our past and leave behind the things that hurt us. I hope we learn to understand each other better, communicate more, become more patient, and choose each other even when things get difficult. I don't expect us to be perfect, but I hope we both put in the effort to become better partners for each other.
+
+I want this time to be different. I want us to build something stronger, healthier, and more genuine. Let's not let our past mistakes define what we can become. Instead, let's use them as lessons to love each other better.
+
+Thank you for coming back into my life and for giving us another chance. I hope this year brings us more happiness, beautiful memories, growth, and countless reasons to be thankful. No matter what challenges come our way, I hope we always remember why we chose to give us another chance. May we continue to choose each other, grow together, and make things work. Here's to a year filled with more love, understanding, and moments worth cherishing. 
+
+Happy New Year, bebii! I love you so so muchhh.</p><button data-go="menu">Back</button></section>
+</main>
+<script>
+const pl=document.querySelector('#player'),disc=document.querySelector('.disc');
+pl.onplay=()=>disc.classList.add('playing');pl.onpause=pl.onended=()=>disc.classList.remove('playing');
+disc.onclick=()=>pl.paused?pl.play():pl.pause();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;pl.pause();document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===b.dataset.go))});
+</script><style>.float{position:fixed;top:100%;z-index:0;pointer-events:none;animation:rise linear infinite}@keyframes rise{to{translate:0 -115vh;rotate:360deg}}main{position:relative;z-index:1}body{overflow-x:hidden}</style>
+<script>for(let i=0;i<24;i++){const h=document.createElement('span');h.className='float';h.textContent=['❄','❄','✦','♥','🎄','🎁'][i%6];h.style.cssText=`left:${Math.random()*95}%;font-size:${14+Math.random()*24}px;color:${['#e0558f','#9b59d0','#fff'][(i+1)%3]};animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*17}s`;document.body.append(h)}</script>
+<style>.float{top:-8%;animation-name:fall}@keyframes fall{to{translate:0 115vh;rotate:360deg}}
+main{margin-top:44px}.lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-around;pointer-events:none;z-index:2}
+.lights i{width:11px;height:17px;border-radius:50%;background:currentColor;box-shadow:0 0 12px 3px currentColor;animation:blink 1s infinite alternate}@keyframes blink{to{opacity:.25}}
+.boom{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;animation:boom 2s ease-out infinite}@keyframes boom{from{transform:scale(.05)}to{transform:scale(1);opacity:0}}</style>
+<script>{const C=['#e0558f','#9b59d0','#ffc94d','#4caf78'],make=(t,c)=>{const e=document.createElement(t);e.className=c;return e};
+const l=make('div','lights');for(let i=0;i<12;i++){const b=make('i','');b.style.cssText=`color:${C[i%4]};animation-delay:${i%2}s`;l.append(b)}document.body.append(l);
+[[18,18],[82,28],[15,80],[85,74]].forEach(([x,y],n)=>{const f=make('span','boom'),c=C[n%3];f.style.cssText=`left:${x}%;top:${y}%;animation-delay:${n*.5}s;box-shadow:${[...Array(12)].map((_,i)=>`${Math.round(70*Math.cos(i*.524))}px ${Math.round(70*Math.sin(i*.524))}px 0 ${c}`)}`;document.body.append(f)});
+const p=make('p','');p.textContent='🎄 Merry Christmas & Happy New Year 2027 🎆';p.style.fontWeight='bold';document.querySelector('#start').prepend(p)}</script>
+</body></html>
